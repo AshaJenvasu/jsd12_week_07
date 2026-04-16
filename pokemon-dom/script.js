@@ -4,7 +4,6 @@ const fetchButton = document.getElementById("findPokemon");
 
 fetchButton.addEventListener("click", () => {
   const inputPokemon = document.getElementById("pokemonInput").value;
-  console.log(inputPokemon.value);
 
   fetch(`https://pokeapi.co/api/v2/pokemon/${inputPokemon}`)
     .then((response) => response.json())
@@ -18,8 +17,12 @@ fetchButton.addEventListener("click", () => {
       const pokemonImage = document.createElement("img");
       pokemonImage.src = data.sprites.front_default;
 
+      const pokemonAbility = document.createElement("p");
+      pokemonAbility.textContent = data.abilities[0].ability.name;
+
       pokemonDiv.appendChild(pokemonName);
       pokemonDiv.appendChild(pokemonImage);
+      pokemonDiv.appendChild(pokemonAbility);
 
       pokemonContainer.appendChild(pokemonDiv);
     })
