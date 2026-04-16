@@ -9,15 +9,19 @@ fetchButton.addEventListener("click", () => {
   fetch(`https://pokeapi.co/api/v2/pokemon/${inputPokemon}`)
     .then((response) => response.json())
     .then((data) => {
+      pokemonContainer.innerHTML = "";
       const pokemonDiv = document.createElement("div");
+      pokemonDiv.classList.add("pokemon-card");
       const pokemonName = document.createElement("h3");
       pokemonName.textContent = data.name;
 
       const pokemonImage = document.createElement("img");
       pokemonImage.src = data.sprites.front_default;
 
-      pokemonContainer.appendChild(pokemonName);
-      pokemonContainer.appendChild(pokemonImage);
+      pokemonDiv.appendChild(pokemonName);
+      pokemonDiv.appendChild(pokemonImage);
+
+      pokemonContainer.appendChild(pokemonDiv);
     })
     .catch((error) => {
       console.log("Error:", error);
